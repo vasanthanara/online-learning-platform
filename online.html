@@ -1,0 +1,140 @@
+<!-- This is a simplified online learning platform using HTML, CSS, and JavaScript -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Learning</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>CodTech Learn</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#login">Login</a>
+    </nav>
+  </header>
+
+  <script src="script2.js"></script>
+
+  <main>
+    <section id="courses">
+      <h2>Available Courses</h2>
+      <!-- Course cards with click handlers to start respective course -->
+      <div class="course-card" onclick="startCourse('HTML Basics', 'video/html.mp4')">
+        <h3>HTML Basics</h3>
+        <p>Introduction to HTML</p>
+      </div>
+      <div class="course-card" onclick="startCourse('CSS Fundamentals', 'video/css.mp4')">
+        <h3>CSS Fundamentals</h3>
+        <p>Learn how to style web pages</p>
+      </div>
+      <div class="course-card" onclick="startCourse('JavaScript Intro', 'video/js.mp4')">
+        <h3>JavaScript Intro</h3>
+        <p>Start coding with JavaScript</p>
+      </div>
+    </section>
+
+    <!-- Section to display video player and quiz -->
+    <section id="player" style="display:none">
+      <h2 id="courseTitle"></h2>
+      <video id="videoPlayer" width="640" controls></video>
+      <button onclick="completeLesson()">Mark Complete</button>
+
+      <!-- Quiz Section -->
+      <div id="quizSection" style="margin-top:20px">
+        <h3>Quiz</h3>
+        <p>What does HTML stand for?</p>
+        <ul>
+          <li onclick="checkAnswer(this, false)">Hyper Text Markdown Language</li>
+          <li onclick="checkAnswer(this, true)">Hyper Text Markup Language</li>
+          <li onclick="checkAnswer(this, false)">HighText Machine Language</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section to track and show user progress -->
+    <section id="progress">
+      <h2>Your Progress</h2>
+      <ul id="progressList"></ul>
+    </section>
+
+    <!-- Section that appears once all courses are completed -->
+    <section id="certificate" style="display:none">
+      <h2>Certificate</h2>
+      <p> Congratulations! You completed your course during the CodTech Internship.</p>
+      <button onclick="downloadCertificate()">Download Certificate</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 CodTech Learning Platform</p>
+  </footer>
+
+  <script>
+    // Array to hold progress (names of completed courses)
+    let progress = [];
+
+    // Function to start a course and show video player
+    function startCourse(title, videoPath) {
+      document.getElementById('courseTitle').innerText = title; // Set the course title
+      const player = document.getElementById('videoPlayer');
+      player.src = videoPath; // Load selected video
+      player.load();
+      document.getElementById('player').style.display = 'block'; // Show the video section
+    }
+
+    // Function to mark current lesson as complete and update progress
+    function completeLesson() {
+      const title = document.getElementById('courseTitle').innerText;
+      // Only add to progress if not already added
+      if (!progress.includes(title)) {
+        progress.push(title);
+        updateProgress();
+      }
+      alert("Lesson marked as complete. Proceed to quiz.");
+    }
+
+    // Updates the progress section UI
+    function updateProgress() {
+      const list = document.getElementById('progressList');
+      list.innerHTML = '';
+      // Add each completed course to the list
+      progress.forEach(p => {
+        const li = document.createElement('li');
+        li.innerText = p;
+        list.appendChild(li);
+      });
+      // If all 3 courses are completed, show the certificate section
+      if (progress.length >= 3) {
+        document.getElementById('certificate').style.display = 'block';
+      }
+    }
+
+    // Handles quiz answer selection
+    function checkAnswer(elem, correct) {
+      if (correct) {
+        alert("Correct answer!");
+      } else {
+        alert("Wrong answer. Try again.");
+      }
+    }
+
+    // Generates and downloads a simple text certificate
+    function downloadCertificate() {
+      const element = document.createElement('a');
+      // Create the certificate content as plain text
+      const blob = new Blob([
+        'Certificate of Completion\n\nThis is to certify that you have completed the course during your internship at CodTech.\n\nDate: 2025-09-30'
+      ], { type: 'text/plain' });
+      // Create a URL for the blob and trigger download
+      element.href = URL.createObjectURL(blob);
+      element.download = "CodTech_Certificate.txt";
+      document.body.appendChild(element);
+      element.click();
+    }
+  </script>
+</body>
+</html>
